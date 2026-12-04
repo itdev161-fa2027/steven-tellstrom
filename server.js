@@ -165,7 +165,16 @@ app.post('/api/auth', [
 
 app.get('/api/posts', async (req, res) => {
     try {
-        const posts = await Post.find()
+        const { search } = req.query;
+        let query = {};
+
+        if (search) {
+            const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escaped, 'i');
+            query = { $or: [{ title: regex }, { body: regex }] };
+        }
+
+        const posts = await Post.find(query)
         .populate('user', 'name')
         .sort({ createDate: -1 });
 
