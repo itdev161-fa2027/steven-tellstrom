@@ -159,7 +159,7 @@ app.post('/api/auth', [
 
 /**
  * @route GET api/posts
- * @desc Get all posts
+ * @desc Get all posts, or search them with ?search=
  *
  */
 
@@ -169,6 +169,7 @@ app.get('/api/posts', async (req, res) => {
         let query = {};
 
         if (search) {
+            // Escape regex special chars so input like "*" or "." can't break the query
             const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const regex = new RegExp(escaped, 'i');
             query = { $or: [{ title: regex }, { body: regex }] };
