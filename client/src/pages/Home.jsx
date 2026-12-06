@@ -10,12 +10,24 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { user } = useContext(AuthContext);
+// add search state
+  const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
+
+  // wait for typing to pause before updating the serach so it doesn't fetch on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
 
   useEffect(() => {
     const fetchPosts = async () => {
       try {
         setLoading(true);
-        const data = await getPosts();
+        const data = await getPosts(debouncedSearchTerm);
         setPosts(data);
         setError(null);
       } catch (err) {
@@ -29,7 +41,7 @@ const Home = () => {
     };
 
     fetchPosts();
-  }, []);
+  }, [debouncedSearchTerm]);
 
   if (loading) {
     return <div className="container loading">Loading posts...</div>;
@@ -43,6 +55,13 @@ const Home = () => {
     <div className="container">
       <div className="home-header">
         <h1>Recent Posts</h1>
+          <input
+            type="text"
+            placeholder="Search posts..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="search-input"
+          />
         {user ? (
           <Link to="/posts/create" className="create-post-button">
             Create New Post
@@ -52,7 +71,6 @@ const Home = () => {
               <Link to="/login">Login</Link> or <Link to="/register">register</Link> to create posts.
             </p>
           )}
-
       </div>
       {posts.length === 0 ? (
         <div className="no-posts">
