@@ -43,9 +43,9 @@ const Home = () => {
     fetchPosts();
   }, [debouncedSearchTerm]);
 
-  if (loading) {
-    return <div className="container loading">Loading posts...</div>;
-  }
+  const handleClear = () => {
+    setSearchTerm('');
+  };
 
   if (error) {
     return <div className="container error">{error}</div>;
@@ -55,6 +55,7 @@ const Home = () => {
     <div className="container">
       <div className="home-header">
         <h1>Recent Posts</h1>
+        <div className="search-wrapper">
           <input
             type="text"
             placeholder="Search posts..."
@@ -62,6 +63,18 @@ const Home = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
             className="search-input"
           />
+
+          {searchTerm && (
+            <button
+              type="button"
+              className="clear-search-button"
+              onClick={handleClear}
+            >
+              clear
+            </button>
+          )}
+
+        </div>
         {user ? (
           <Link to="/posts/create" className="create-post-button">
             Create New Post
@@ -72,10 +85,18 @@ const Home = () => {
             </p>
           )}
       </div>
-      {posts.length === 0 ? (
-        <div className="no-posts">
-          <p>No posts yet. Check back later!</p>
-        </div>
+      {loading ? (
+        <div className="loading">Loading posts...</div>
+      ) : posts.length === 0 ? (
+        debouncedSearchTerm ? (
+          <div className="no-posts">
+            <p>No matches found for "{debouncedSearchTerm}".</p>
+          </div>
+        ) : (
+          <div className="no-posts">
+            <p>No posts yet. Check back later!</p>
+          </div>
+        )
       ) : (
         <div className="posts-list">
           {posts.map((post) => (
