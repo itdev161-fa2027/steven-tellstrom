@@ -58,7 +58,7 @@ What I will test:
 - Results show up after stoping typing without clicking anything
 - Searching finds words in post body
 - UPPERCASE and lowercase search
-- Typing stuff like * or . doesn't break server
+- Typing things like * or . doesn't break server
 - Clear button
 - "No result" button
 
@@ -93,42 +93,28 @@ Week 4:
 - don't know if api.js is handling weird characters ok when it builds the URL, like spaces or symbols. Might need to test that.
 - Should I trim spaces from the search box before sending it? What happens if someone just types a space.
 
-
-## AI Usage
-
-Tools: Claude Code
-
-What I used them for: Helped with task list and order of tasks, understanding what front-end and back-end changes would be necessary and thinking about different risk / edge cases for the markdown and search feature.
-
-How I checked the result: Partially read docs for react-markdown, remark-gfm, remove markdown and MongoDB's $regex operator to review how these tools actually work in more detail.
-
-
-
-
-
-
-
-
-
-
-
-
 ___
 
 ## Milestone 2: Progress
 
 Task status:
 
-1. - Add search feature [complete]
-2. - Add Markdown feature [not started]
+1. Get backend search working [complete]
+2. Fix special character regex issue [complete]
+3. Add search box + debounce to Home.jsx [complete]
+4. Add "no results" message and clear button [complete]
+5. Install react-markdown/remark-gfm, render posts as Markdown [complete]
+6. Add preview to PostForm.jsx [complete]
+7. Strip Markdown symbols on post cards [complete]
+8. Add CSS for Markdown styling [complete]
+9. Retest Activities 1-9 + new features [complete]
 
 ### What works now:
 
 - On the frontend I added a search area to Home.jsx that waits half a second after typing before sending a request (debounce) so it's not hitting the API on every letter. 
--Clear button that brings back the full list.
+- Clear button that brings back the full list.
 - split the empty states so it shows "No matches found" when the search doesn't hit anything and "No posts yet" when there's actually nothing in the database.
 - While a search is loading only the post list changes so the page keeps looking correct.
-- trimmed search term before sending so having only spaces doesn't send anything weird to backend
 - search term won't be saved anywhere so a page refresh will make the full post list show even if there was a search before.
 
 (For the backend) 
@@ -141,10 +127,50 @@ Task status:
 - Originally had "Loading posts..." take over the full screen on every search, which caused the search box and header to disappear while typing. Fixed this by moving the loading check to only swap out the post list (using ai to walk through the issue). 
 - Another issue I ran into was an empty post list could mean both no posts in the database at all, or just no search matche (using "posts.length === 0" couldn't tell which). This was fixed by checking the search term was active, so the correct message shows depending on the corresponding cause.
 
+### Changes to the plan:
+
+- Changed search debounce from the 1 second to 0.5 after some tests, since 1 felt slow.
+
+- (everything else matches milestone 1 plan)
+
 ### Remaining Work:
 
- The search function is complete, so the only thing left is implementing markdown.
+none
 
-## AI Usage:
+## Final: Test Results
 
-I used Claude to make a checklist for my four existing steps for week 2. starting with Home.jsx I'd use this plan to assist in writting the changes. Specific time I used AI for assistance were for the clear button logic (resetting the search term and only showing the button when there's text to clear), the "no matches" vs "no posts" messaging logic, figuring out why the load screen would initially hide the search box and fixing it by moving the loading check to only affect the post list. (as referenced above)
+### Search
+
+- Finds words in titles - pass
+- Finds words in the body - pass
+- Uppercase and lowercase give the same results - pass
+- Special characters like * . + $ ? don't break the server - pass
+- Empty search shows all posts - pass
+- Results show up after I stop typing - pass
+- Clear button brings back the full list - pass
+- "No matches found" message shows - pass
+
+### Markdown
+
+- HTML shows as text and doesn't run - pass
+- Headings, bold, italic, and links work - pass
+- Bullet and numbered lists work - pass
+- Preview matches the post page - pass
+- Post cards show plain text - pass
+
+### Activities 1-9
+
+- Register, login, create, edit, and delete still work - pass
+
+
+## AI Usage
+
+Tools: Claude Code
+
+What I used them for:
+
+- Milestone 1: Helped with task list and order of tasks, understanding what front-end and back-end changes would be necessary and thinking about different risk / edge cases for the markdown and search feature.
+
+- Milestone 2: I used Claude to make a checklist for my four existing steps for week 2. starting with Home.jsx I'd use this plan to assist in writting the changes. Specific time I used AI for assistance were for the clear button logic (resetting the search term and only showing the button when there's text to clear), the "no matches" vs "no posts" messaging logic, figuring out why the load screen would initially hide the search box and fixing it by moving the loading check to only affect the post list. (as referenced above)
+
+How I checked the result: Partially read docs for react-markdown, remark-gfm, remove markdown and MongoDB's $regex operator to review how these tools actually work in more detail.
