@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getPostById, deletePost } from '../services/api';
 import { AuthContext } from '../context/authContext';
 import './PostDetail.css';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 const PostDetail = () => {
   const { id } = useParams();
@@ -98,10 +100,11 @@ const PostDetail = () => {
             {formatDate(post.createDate)}
           </span>
         </div>
+        {/* remarkGfm adds tables/strikethrough; raw HTML is escaped, not executed */}
         <div className="post-detail-body">
-          {post.body.split('\n').map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {post.body}
+          </ReactMarkdown>
         </div>
       </article>
       {canModify && (

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import './PostForm.css';
 
 const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
@@ -66,18 +68,29 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
                         {errors.title && <span className="field-error">{errors.title}</span>}
                     </div>
 
-                    <div className="form-group">
-                        <label htmlFor="body">Body</label>
-                        <textarea
-                        id="body"
-                        name="body"
-                        value={body}
-                        onChange={onChange}
-                        placeholder="Enter post body"
-                        className={errors.body ? 'input-error' : ''}
-                        disabled={loading}
-                        />
-                        {errors.body && <span className="field-error">{errors.body}</span>}
+                    <div className="body-preview-wrapper">
+                        <div className="form-group">
+                            <label htmlFor="body">Body</label>
+                            <textarea
+                            id="body"
+                            name="body"
+                            value={body}
+                            onChange={onChange}
+                            placeholder="Enter post body"
+                            className={errors.body ? 'input-error' : ''}
+                            disabled={loading}
+                            />
+                            {errors.body && <span className="field-error">{errors.body}</span>}
+                        </div>
+
+                        <div className="form-group preview-box">
+                            <label>Preview</label>
+                            <div className="post-detail-body">
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                    {body}
+                                </ReactMarkdown>
+                            </div>
+                        </div>
                     </div>
 
                     <div className="form-actions">
